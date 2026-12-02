@@ -59,10 +59,10 @@ export function paginaDeRetorno(destino: string, aviso?: string) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReadyTAF</title>
+<title>QMO TAF</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;box-sizing:border-box;background:#12223A;color:#fff;font:16px system-ui,sans-serif;text-align:center}
-a{background:#fff;color:#1f1f1f;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:10px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;box-sizing:border-box;background:#060A14;color:#fff;font:16px system-ui,sans-serif;text-align:center;border-top:6px solid #FACC15}
+a{background:#2563EB;color:#fff;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -70,7 +70,7 @@ ${aviso
     // Página recarregada ou login vencido: só o aviso, sem tentar abrir o app de novo.
     ? `<p>${escaparHtml(aviso)}</p>`
     : `<p>${falhou ? 'Não foi possível entrar. Volte ao app e tente de novo.' : 'Login concluído. Se o app não abrir sozinho, toque no botão ou feche esta página.'}</p>
-<a href="${href}">Voltar ao ReadyTAF</a>
+<a href="${href}">Voltar ao QMO TAF</a>
 <script>location.href=${script};</script>`}
 </body>
 </html>`;

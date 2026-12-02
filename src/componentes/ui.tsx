@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 
 import type { Tendencia } from '../dominio/avaliacao';
-import { cores, espaco } from '../tema';
+import { cores, espaco, raio } from '../tema';
 
 export function Cartao({ children, style }: { children: ReactNode; style?: ViewStyle }) {
   return <View style={[estilos.cartao, style]}>{children}</View>;
@@ -94,7 +94,9 @@ export function Botao({
       accessibilityRole="button"
       style={({ pressed }) => [
         estilos.botao,
-        primario ? estilos.botaoPrimario : [estilos.botaoSecundario, { borderColor: corTexto }],
+        primario
+          ? estilos.botaoPrimario
+          : [estilos.botaoSecundario, variante === 'perigo' && { borderColor: '#FECACA', backgroundColor: '#FEF2F2' }],
         (pressed || desabilitado) && { opacity: desabilitado ? 0.4 : 0.8 },
       ]}
     >
@@ -149,43 +151,55 @@ export const estilos = StyleSheet.create({
   conteudo: { padding: espaco.m, gap: espaco.m, paddingBottom: espaco.g * 2 },
   cartao: {
     backgroundColor: cores.cartao,
-    borderRadius: 12,
+    borderRadius: raio.cartao,
     padding: espaco.m,
     borderWidth: 1,
     borderColor: cores.borda,
     gap: espaco.p,
+    shadowColor: '#0F172A',
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
   },
-  titulo: { fontSize: 18, fontWeight: '700', color: cores.texto },
+  titulo: { fontSize: 18, fontWeight: '900', color: cores.titulo },
   suave: { fontSize: 13, color: cores.textoSuave },
-  rotulo: { fontSize: 13, fontWeight: '600', color: cores.textoSuave },
-  erro: { fontSize: 12, color: cores.inapto },
+  rotulo: { fontSize: 11, fontWeight: '800', color: cores.textoSuave, textTransform: 'uppercase', letterSpacing: 1.2 },
+  erro: { fontSize: 12, color: cores.inapto, fontWeight: '600' },
   campo: {
     borderWidth: 1,
     borderColor: cores.borda,
-    borderRadius: 8,
+    borderRadius: raio.campo,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 16,
     color: cores.texto,
-    backgroundColor: '#fff',
+    backgroundColor: '#F8FAFC',
   },
   segmentado: {
     flexDirection: 'row',
-    borderWidth: 1,
-    borderColor: cores.primaria,
-    borderRadius: 8,
-    overflow: 'hidden',
+    backgroundColor: cores.fundo,
+    borderRadius: raio.campo,
+    padding: 4,
+    gap: 4,
   },
-  segmento: { flex: 1, paddingVertical: 10, alignItems: 'center' },
+  segmento: { flex: 1, paddingVertical: 9, alignItems: 'center', borderRadius: 9 },
   segmentoAtivo: { backgroundColor: cores.primaria },
-  segmentoTexto: { fontSize: 15, color: cores.primaria, fontWeight: '600' },
+  segmentoTexto: { fontSize: 14, color: cores.textoSuave, fontWeight: '700' },
   segmentoTextoAtivo: { color: '#fff' },
-  botao: { borderRadius: 10, paddingVertical: 14, alignItems: 'center' },
-  botaoPrimario: { backgroundColor: cores.primaria },
-  botaoSecundario: { borderWidth: 1, borderColor: cores.primaria, paddingVertical: 10 },
-  botaoTexto: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  selo: { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
-  seloTexto: { color: '#fff', fontSize: 12, fontWeight: '800' },
-  seta: { fontSize: 13, fontWeight: '700' },
+  botao: { borderRadius: raio.campo, paddingVertical: 14, alignItems: 'center' },
+  botaoPrimario: {
+    backgroundColor: cores.primaria,
+    shadowColor: cores.primaria,
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 3,
+  },
+  botaoSecundario: { borderWidth: 1, borderColor: cores.borda, backgroundColor: cores.cartao, paddingVertical: 11 },
+  botaoTexto: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  selo: { borderRadius: raio.selo, paddingHorizontal: 10, paddingVertical: 3 },
+  seloTexto: { color: '#fff', fontSize: 11, fontWeight: '900', letterSpacing: 0.5 },
+  seta: { fontSize: 13, fontWeight: '800' },
   detalhe: { fontSize: 13, color: cores.textoSuave, textAlign: 'right' },
 });

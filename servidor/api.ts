@@ -196,12 +196,12 @@ export function criarApi(banco: BancoSqlite, opcoes: OpcoesApi = {}): Server {
       const destino = await login.concluir(params.get('code'), params.get('state'));
       if (!destino && login.jaConcluido(params.get('state'))) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-        res.end(paginaDeRetorno('', 'Login concluído. Pode fechar esta página e voltar ao ReadyTAF.'));
+        res.end(paginaDeRetorno('', 'Login concluído. Pode fechar esta página e voltar ao QMO TAF.'));
         return undefined;
       }
       if (!destino) {
         res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-        res.end(paginaDeRetorno('', 'O login demorou demais. Volte ao ReadyTAF e toque em Entrar com Google de novo.'));
+        res.end(paginaDeRetorno('', 'O login demorou demais. Volte ao QMO TAF e toque em Entrar com Google de novo.'));
         return undefined;
       }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });

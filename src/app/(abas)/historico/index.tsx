@@ -77,8 +77,8 @@ export default function Historico() {
 }
 
 const estilos = StyleSheet.create({
-  link: { color: cores.destaque, fontWeight: '600', marginTop: 4 },
+  link: { color: cores.destaque, fontWeight: '800', marginTop: 4 },
   linha: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: espaco.p },
   data: { fontSize: 16, fontWeight: '700', color: cores.texto },
-  modo: { fontSize: 12, fontWeight: '600', color: cores.destaque },
+  modo: { fontSize: 11, fontWeight: '800', color: cores.destaque, textTransform: 'uppercase', letterSpacing: 1 },
 });

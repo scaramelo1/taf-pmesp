@@ -184,7 +184,7 @@ export default function Desempenho() {
       </Cartao>
 
       {nomeFraco && (
-        <Cartao style={{ borderColor: cores.laranja }}>
+        <Cartao style={{ borderColor: '#FED7AA', backgroundColor: '#FFF7ED' }}>
           <Text style={estilos.fracoTitulo}>Ponto fraco: {nomeFraco}</Text>
           <TextoSuave>
             {modo === 'candidato'
@@ -202,10 +202,10 @@ export default function Desempenho() {
 }
 
 const estilos = StyleSheet.create({
-  link: { color: cores.destaque, fontWeight: '600', marginTop: 4 },
+  link: { color: cores.destaque, fontWeight: '800', marginTop: 4 },
   topo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: espaco.p },
-  pronto: { borderRadius: 10, padding: 12, gap: 2 },
-  prontoTitulo: { fontSize: 16, fontWeight: '800', color: cores.texto },
+  pronto: { borderRadius: 12, padding: 14, gap: 2 },
+  prontoTitulo: { fontSize: 16, fontWeight: '900', color: cores.titulo },
   prontoTexto: { fontSize: 13, color: cores.textoSuave },
   indicadores: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.p },
   indicador: {
@@ -213,11 +213,12 @@ const estilos = StyleSheet.create({
     flexBasis: '45%',
     borderWidth: 1,
     borderColor: cores.borda,
-    borderRadius: 8,
-    padding: 10,
+    borderRadius: 12,
+    padding: 12,
+    backgroundColor: '#F8FAFC',
     gap: 2,
   },
-  indicadorRotulo: { fontSize: 12, fontWeight: '600', color: cores.textoSuave },
-  indicadorValor: { fontSize: 17, fontWeight: '800', color: cores.primaria },
-  fracoTitulo: { fontSize: 16, fontWeight: '700', color: cores.laranja },
+  indicadorRotulo: { fontSize: 10, fontWeight: '800', color: cores.textoClaro, textTransform: 'uppercase', letterSpacing: 1 },
+  indicadorValor: { fontSize: 18, fontWeight: '900', color: cores.titulo },
+  fracoTitulo: { fontSize: 16, fontWeight: '900', color: cores.laranja },
 });

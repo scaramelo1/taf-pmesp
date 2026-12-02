@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { Alert, Image, Linking, ScrollView, Text, View } from 'react-native';
 
+import { LogoQ } from '../../componentes/Marca';
 import { Botao, Campo, Cartao, estilos, Rotulo, Segmentado, TextoSuave } from '../../componentes/ui';
 import { obterPerfil, salvarPerfil, type Modo } from '../../db/repositorio';
 import { formatarData, hojeISO, lerData, mascararData } from '../../dominio/datas';
@@ -147,7 +148,7 @@ export default function PerfilTela() {
 
       <CartaoConta />
       {efetivo ? null : <CartaoQmo />}
-      {VERSAO_INSTALADA ? <TextoSuave>{`ReadyTAF versão ${VERSAO_INSTALADA}`}</TextoSuave> : null}
+      {VERSAO_INSTALADA ? <TextoSuave>{`QMO TAF versão ${VERSAO_INSTALADA}`}</TextoSuave> : null}
     </ScrollView>
   );
 }
@@ -161,15 +162,17 @@ const TEXTO_BACKUP: Record<EstadoBackup, string> = {
 /** Prova escrita do mesmo concurso: link para o QMO (questões da VUNESP), só no modo Candidato. */
 function CartaoQmo() {
   return (
-    <Cartao>
-      <Text style={{ fontSize: 16, fontWeight: '700', color: cores.texto }}>E a prova escrita?</Text>
-      <TextoSuave>
-        O TAF vem depois da prova objetiva e da redação. No QMO você treina com as provas anteriores da VUNESP, faz
-        simulado no formato do edital e tem a redação corrigida.
-      </TextoSuave>
+    <Cartao style={{ backgroundColor: cores.escuro, borderColor: cores.escuro }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <LogoQ tamanho={32} />
+        <Text style={{ fontSize: 16, fontWeight: '900', color: '#fff' }}>E a prova escrita?</Text>
+      </View>
+      <Text style={{ fontSize: 13, lineHeight: 19, color: '#CBD5E1' }}>
+        O TAF vem depois da prova objetiva e da redação. No site do QMO você treina com as provas anteriores da
+        VUNESP, faz simulado no formato do edital e tem a redação corrigida.
+      </Text>
       <Botao
-        titulo="Treinar no QMO"
-        variante="secundario"
+        titulo="Treinar questões no QMO"
         onPress={() => void Linking.openURL('https://qmo.com.br/soldado-2027.php?origem=readytaf')}
       />
     </Cartao>
@@ -231,18 +234,18 @@ function CartaoConta() {
               width: 56,
               height: 56,
               borderRadius: 28,
-              backgroundColor: cores.borda,
+              backgroundColor: cores.escuro,
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <Text style={{ fontSize: 22, fontWeight: '700', color: cores.textoSuave }}>
+            <Text style={{ fontSize: 22, fontWeight: '900', color: '#fff' }}>
               {(nomeConta || '?').trim().charAt(0).toUpperCase()}
             </Text>
           </View>
         )}
         <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 16, fontWeight: '700', color: cores.texto }}>{nomeConta || 'Conectado'}</Text>
+          <Text style={{ fontSize: 16, fontWeight: '800', color: cores.titulo }}>{nomeConta || 'Conectado'}</Text>
           {google?.email ? <TextoSuave>{google.email}</TextoSuave> : null}
         </View>
       </View>

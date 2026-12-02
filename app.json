@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "ReadyTAF",
+    "name": "QMO TAF",
     "slug": "taf-pmesp",
     "platforms": [
       "ios",
       "android"
     ],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "scheme": "tafpmesp",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,7 +19,7 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 240,
           "resizeMode": "contain",
-          "backgroundColor": "#0E1A2B"
+          "backgroundColor": "#060A14"
         }
       ],
       "expo-font"
@@ -34,7 +34,7 @@
     "android": {
       "package": "br.com.fsadesigner.tafpmesp",
       "adaptiveIcon": {
-        "backgroundColor": "#121F33",
+        "backgroundColor": "#1D4ED8",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

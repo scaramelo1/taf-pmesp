@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { LogoQ } from '../componentes/Marca';
 import { useConta } from '../hooks/useConta';
 import { cores, espaco } from '../tema';
 
@@ -24,48 +25,72 @@ export default function Login() {
 
   return (
     <View style={estilos.tela}>
-      <Image source={require('../../assets/splash-icon.png')} style={estilos.logo} resizeMode="contain" />
-      <Text style={estilos.titulo}>Bem-vindo ao ReadyTAF</Text>
-      <Text style={estilos.texto}>
-        Entre com sua conta Google para guardar seus treinos com segurança. Se trocar de celular, é só entrar de novo
-        que tudo volta.
-      </Text>
+      <View style={estilos.faixaTopo} />
+      <View style={{ alignItems: 'center', gap: 14 }}>
+        <LogoQ tamanho={96} />
+        <View style={{ alignItems: 'center' }}>
+          <Text style={estilos.marca}>
+            QMO <Text style={{ color: cores.ouro }}>TAF</Text>
+          </Text>
+          <Text style={estilos.sub}>Treino do teste físico</Text>
+        </View>
+      </View>
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: entrando }}
-        disabled={entrando}
-        onPress={entrar}
-        style={({ pressed }) => [estilos.botao, (pressed || entrando) && { opacity: 0.7 }]}
-      >
-        {entrando ? <ActivityIndicator color="#1F1F1F" /> : <Ionicons name="logo-google" size={20} color="#1F1F1F" />}
-        <Text style={estilos.botaoTexto}>{entrando ? 'Entrando…' : 'Entrar com Google'}</Text>
-      </Pressable>
+      <View style={estilos.cartao}>
+        <Text style={estilos.titulo}>Bem-vindo ao QMO TAF</Text>
+        <Text style={estilos.texto}>
+          Entre com sua conta Google para guardar seus treinos com segurança. Se trocar de celular, é só entrar de
+          novo que tudo volta.
+        </Text>
 
-      {erro && <Text style={estilos.erro}>{erro}</Text>}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: entrando }}
+          disabled={entrando}
+          onPress={entrar}
+          style={({ pressed }) => [estilos.botao, (pressed || entrando) && { opacity: 0.8 }]}
+        >
+          {entrando ? <ActivityIndicator color="#fff" /> : <Ionicons name="logo-google" size={20} color="#fff" />}
+          <Text style={estilos.botaoTexto}>{entrando ? 'Entrando...' : 'Entrar com Google'}</Text>
+        </Pressable>
+
+        {erro && <Text style={estilos.erro}>{erro}</Text>}
+      </View>
+
       <Text style={estilos.privacidade}>
-        Do Google usamos só o seu primeiro nome. Não pegamos e-mail, contatos nem fotos.
+        Do Google usamos seu nome, e-mail e foto só para identificar sua conta. Não pegamos contatos nem outros dados.
       </Text>
+      <View style={estilos.faixaBaixo} />
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  tela: { flex: 1, justifyContent: 'center', padding: espaco.g, gap: espaco.m, backgroundColor: cores.primaria },
-  logo: { width: 180, height: 180, alignSelf: 'center' },
-  titulo: { color: '#FFFFFF', fontSize: 24, fontWeight: '800', textAlign: 'center' },
-  texto: { color: '#C9D3E0', fontSize: 15, lineHeight: 22, textAlign: 'center' },
+  tela: { flex: 1, justifyContent: 'center', padding: espaco.g, gap: espaco.g, backgroundColor: cores.noite },
+  faixaTopo: { position: 'absolute', top: 0, left: 0, right: 0, height: 6, backgroundColor: cores.ouro },
+  faixaBaixo: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 6, backgroundColor: cores.ouro },
+  marca: { color: '#fff', fontSize: 34, fontWeight: '900', letterSpacing: 6 },
+  sub: { color: cores.ouro, fontSize: 11, fontWeight: '800', letterSpacing: 3, textTransform: 'uppercase' },
+  cartao: {
+    backgroundColor: '#0F1729',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
+    borderRadius: 20,
+    padding: espaco.g,
+    gap: espaco.m,
+  },
+  titulo: { color: '#FFFFFF', fontSize: 22, fontWeight: '900', textAlign: 'center' },
+  texto: { color: '#CBD5E1', fontSize: 15, lineHeight: 22, textAlign: 'center' },
   botao: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 10,
-    paddingVertical: 14,
-    marginTop: espaco.p,
+    backgroundColor: cores.primaria,
+    borderRadius: 12,
+    paddingVertical: 15,
   },
-  botaoTexto: { color: '#1F1F1F', fontSize: 15, fontWeight: '700' },
-  erro: { color: '#FF8A80', fontSize: 14, textAlign: 'center' },
-  privacidade: { color: '#8FA0B5', fontSize: 12, lineHeight: 18, textAlign: 'center' },
+  botaoTexto: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  erro: { color: '#FCA5A5', fontSize: 14, textAlign: 'center' },
+  privacidade: { color: cores.textoClaro, fontSize: 12, lineHeight: 18, textAlign: 'center' },
 });

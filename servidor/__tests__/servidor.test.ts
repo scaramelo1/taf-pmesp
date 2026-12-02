@@ -90,7 +90,7 @@ describe('servidor do ReadyTAF', () => {
     };
     idTokenFalso = `x.${Buffer.from(JSON.stringify(carga)).toString('base64url')}.y`;
     const retorno = await fetch(`${base}/auth/google/retorno?code=abc&state=${google.searchParams.get('state')}`);
-    assert.match(await retorno.text(), /Voltar ao ReadyTAF/);
+    assert.match(await retorno.text(), /Voltar ao QMO TAF/);
 
     const sessao = await aguardarLoginGoogle(verificador, base);
     assert.ok('token' in sessao);
@@ -195,7 +195,7 @@ describe('servidor do ReadyTAF', () => {
   });
 
   it('páginas públicas: início, privacidade e apagar conta', async () => {
-    for (const [caminho, texto] of [['/', 'ReadyTAF'], ['/privacidade', 'Política de Privacidade'], ['/apagar-conta', 'Apagar conta e backup']]) {
+    for (const [caminho, texto] of [['/', 'QMO TAF'], ['/privacidade', 'Política de Privacidade'], ['/apagar-conta', 'Apagar conta e backup']]) {
       const r = await fetch(base + caminho);
       assert.equal(r.status, 200);
       assert.match(await r.text(), new RegExp(texto));

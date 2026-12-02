@@ -179,9 +179,9 @@ export function NovoTreinoCandidato({ perfil }: { perfil: Perfil }) {
 
 export const estilos = StyleSheet.create({
   cabecalho: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  exercicio: { fontSize: 16, fontWeight: '700', color: cores.texto },
-  indice: { fontSize: 14, fontWeight: '600', color: cores.primaria },
+  exercicio: { fontSize: 16, fontWeight: '800', color: cores.titulo },
+  indice: { fontSize: 14, fontWeight: '800', color: cores.primaria },
   alerta: { fontSize: 13, color: cores.inapto, fontWeight: '600' },
-  resumo: { borderColor: cores.primaria },
-  resumoTitulo: { fontSize: 17, fontWeight: '700', color: cores.texto },
+  resumo: { borderColor: '#BFDBFE', backgroundColor: cores.fundoDestaque },
+  resumoTitulo: { fontSize: 17, fontWeight: '900', color: cores.titulo },
 });

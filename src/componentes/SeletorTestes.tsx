@@ -82,6 +82,6 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.fundo,
   },
   chipAtivo: { backgroundColor: cores.primaria, borderColor: cores.primaria },
-  chipTexto: { fontSize: 14, fontWeight: '600', color: cores.texto },
+  chipTexto: { fontSize: 14, fontWeight: '700', color: cores.texto },
   chipTextoAtivo: { color: '#fff' },
 });

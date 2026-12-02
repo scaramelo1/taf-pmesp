@@ -2,7 +2,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 
-import { cores } from '../../tema';
+import { Marca } from '../../componentes/Marca';
+import { cabecalhoQmo, cores } from '../../tema';
 
 type NomeIcone = ComponentProps<typeof Ionicons>['name'];
 
@@ -15,12 +16,17 @@ export default function AbasLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: cores.primaria },
-        headerTintColor: '#fff',
-        tabBarActiveTintColor: cores.destaque,
+        ...cabecalhoQmo,
+        tabBarActiveTintColor: cores.primaria,
+        tabBarInactiveTintColor: cores.textoClaro,
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
+        tabBarStyle: { backgroundColor: cores.cartao, borderTopColor: cores.borda },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Início', headerTitle: 'ReadyTAF', tabBarIcon: icone('home') }} />
+      <Tabs.Screen
+        name="index"
+        options={{ title: 'Início', headerTitle: () => <Marca />, tabBarIcon: icone('home') }}
+      />
       <Tabs.Screen name="novo-treino" options={{ title: 'Novo treino', tabBarIcon: icone('add-circle') }} />
       <Tabs.Screen
         name="historico"

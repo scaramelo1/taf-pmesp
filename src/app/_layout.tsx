@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { migrar } from '../db/migracoes';
 import { useAvisoDeVersao } from '../hooks/useAvisoDeVersao';
 import { ProvedorConta, useConta } from '../hooks/useConta';
-import { cores } from '../tema';
+import { cabecalhoQmo } from '../tema';
 
 // A abertura fica na tela até saber se já existe uma conta neste aparelho.
 SplashScreen.preventAutoHideAsync();
@@ -27,8 +27,7 @@ function Navegacao() {
           options={{
             headerShown: true,
             title: 'Painel do admin',
-            headerStyle: { backgroundColor: cores.primaria },
-            headerTintColor: '#fff',
+            ...cabecalhoQmo,
           }}
         />
       </Stack.Protected>

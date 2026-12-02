@@ -25,7 +25,7 @@ export function useAvisoDeVersao() {
         if (!versao || !link || !precisaAtualizar(VERSAO_INSTALADA, versao) || jaAvisou.current === versao) return;
         jaAvisou.current = versao;
         Alert.alert(
-          'Nova versão do ReadyTAF',
+          'Nova versão do QMO TAF',
           `Saiu a versão ${versao} (a sua é a ${VERSAO_INSTALADA}). Baixe e instale por cima: seus treinos continuam salvos.`,
           [
             { text: 'Depois', style: 'cancel' },

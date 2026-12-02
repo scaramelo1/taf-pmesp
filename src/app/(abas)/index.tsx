@@ -152,7 +152,7 @@ export default function Inicio() {
   return (
     <ScrollView style={ui.tela} contentContainerStyle={ui.conteudo}>
       {!perfil && (
-        <Cartao style={{ borderColor: cores.alerta }}>
+        <Cartao style={{ borderColor: '#FDE68A', backgroundColor: '#FEFCE8' }}>
           <Titulo>Configure seu perfil</Titulo>
           <TextoSuave>
             Escolha entre candidato (concurso) e policial (TAF-3). Enquanto isso, mostramos os índices de Soldado
@@ -216,12 +216,12 @@ export default function Inicio() {
 }
 
 const estilos = StyleSheet.create({
-  link: { color: cores.destaque, fontWeight: '600', marginTop: 4 },
-  contagem: { backgroundColor: cores.primaria, borderColor: cores.primaria, alignItems: 'center' },
-  contagemNumero: { fontSize: 40, fontWeight: '800', color: cores.laranja },
-  contagemTexto: { fontSize: 15, color: '#fff' },
+  link: { color: cores.destaque, fontWeight: '800', marginTop: 4 },
+  contagem: { backgroundColor: cores.escuro, borderColor: cores.escuro, alignItems: 'center', paddingVertical: espaco.g },
+  contagemNumero: { fontSize: 44, fontWeight: '900', color: cores.ouro },
+  contagemTexto: { fontSize: 12, color: '#CBD5E1', fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1.5 },
   linhaTopo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  resumo: { fontSize: 15, fontWeight: '600', color: cores.texto },
+  resumo: { fontSize: 15, fontWeight: '800', color: cores.titulo },
   linha: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -232,7 +232,7 @@ const estilos = StyleSheet.create({
   },
   exercicio: { fontSize: 15, color: cores.texto },
   semReteste: { fontSize: 12, color: cores.inapto, fontWeight: '600' },
-  valor: { fontSize: 15, fontWeight: '700', color: cores.primaria },
-  colunaTitulo: { width: 64, textAlign: 'right', fontSize: 12, fontWeight: '700', color: cores.textoSuave },
-  coluna: { width: 64, textAlign: 'right', fontSize: 14, fontWeight: '700', color: cores.primaria },
+  valor: { fontSize: 15, fontWeight: '800', color: cores.titulo },
+  colunaTitulo: { width: 64, textAlign: 'right', fontSize: 11, fontWeight: '800', color: cores.textoClaro, textTransform: 'uppercase' },
+  coluna: { width: 64, textAlign: 'right', fontSize: 14, fontWeight: '800', color: cores.titulo },
 });

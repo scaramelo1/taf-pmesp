@@ -158,7 +158,7 @@ export default function DetalheTreino() {
 
 const estilos = StyleSheet.create({
   topo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  resumo: { fontSize: 15, fontWeight: '600', color: cores.texto },
+  resumo: { fontSize: 15, fontWeight: '800', color: cores.titulo },
   status: { fontSize: 13, fontWeight: '600', color: cores.inapto },
   linha: {
     flexDirection: 'row',
@@ -170,6 +170,6 @@ const estilos = StyleSheet.create({
   },
   valorLinha: { flexDirection: 'row', alignItems: 'center', gap: espaco.p },
   exercicio: { fontSize: 15, color: cores.texto },
-  valor: { fontSize: 15, fontWeight: '700', color: cores.primaria },
+  valor: { fontSize: 15, fontWeight: '800', color: cores.titulo },
   observacao: { fontSize: 15, color: cores.texto },
 });

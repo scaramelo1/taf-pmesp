@@ -206,22 +206,22 @@ function ha(ms: number | null, agora: number) {
 }
 
 const ESTILO = `
-:root{color-scheme:light;--fundo:#F4F6F8;--cartao:#fff;--texto:#1B2430;--suave:#5F6B7A;--linha:#E2E7ED;--topo:#12223A;--serie:#2a78d6;--grade:#EDF0F3;--erro:#C62828}
+:root{color-scheme:light;--fundo:#F1F5F9;--cartao:#fff;--texto:#1E293B;--suave:#64748B;--linha:#E2E8F0;--topo:#0F172A;--serie:#2563EB;--grade:#F1F5F9;--erro:#DC2626}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--fundo:#10151C;--cartao:#1A212B;--texto:#EEF1F5;--suave:#A3AEBC;--linha:#2A3441;--topo:#0B1626;--serie:#3987e5;--grade:#232C38;--erro:#EF6C6C}}
 :root[data-theme="dark"]{color-scheme:dark;--fundo:#10151C;--cartao:#1A212B;--texto:#EEF1F5;--suave:#A3AEBC;--linha:#2A3441;--topo:#0B1626;--serie:#3987e5;--grade:#232C38;--erro:#EF6C6C}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--topo);color:#fff;padding:16px;display:flex;align-items:center;gap:12px}
+header{background:var(--topo);color:#fff;padding:16px;display:flex;align-items:center;gap:12px;border-top:4px solid #FACC15}
 header img{width:40px;height:40px;border-radius:10px}
-header h1{font-size:18px;margin:0;flex:1}
+header h1{font-size:18px;margin:0;flex:1;font-weight:900}
 header form{margin:0}
 header button{background:transparent;color:#C9D3E0;border:1px solid #3A4B63;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
 main{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
 h2{font-size:16px;margin:28px 0 12px}
 .atualizado{color:var(--suave);font-size:13px;margin:0}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:14px 16px}
-.cartao .valor{font-size:28px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:14px 16px}
+.cartao .valor{font-size:28px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
 .cartao .nome{color:var(--suave);font-size:13px}
 .cartao .extra{color:var(--suave);font-size:12px;margin-top:4px}
 .grafico{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:16px}
@@ -250,7 +250,7 @@ details table{min-width:0}
 .entrar{max-width:360px;margin:12vh auto;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:24px;text-align:center}
 .entrar img{width:72px;height:72px;border-radius:16px}
 .entrar input{width:100%;padding:12px;border:1px solid var(--linha);border-radius:10px;font:inherit;background:var(--fundo);color:var(--texto);margin:14px 0 10px}
-.entrar button{width:100%;padding:12px;border:0;border-radius:10px;background:#1E88E5;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.entrar button{width:100%;padding:12px;border:0;border-radius:12px;background:#2563EB;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .erro{color:var(--erro);font-size:14px}
 `;
 
@@ -261,7 +261,7 @@ function pagina(corpo: string) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Admin ReadyTAF</title>
+<title>Admin QMO TAF</title>
 <style>${ESTILO}</style>
 </head>
 <body>
@@ -273,7 +273,7 @@ ${corpo}
 export function paginaEntrarAdmin(erro?: string) {
   return pagina(`<form class="entrar" method="post" action="admin/entrar">
 <img src="icone.png" alt="">
-<h1 style="font-size:20px;margin:12px 0 0">Admin ReadyTAF</h1>
+<h1 style="font-size:20px;margin:12px 0 0">Admin QMO TAF</h1>
 <input type="password" name="senha" placeholder="Senha" autocomplete="current-password" required autofocus>
 ${erro ? `<p class="erro">${esc(erro)}</p>` : ''}
 <button type="submit">Entrar</button>
@@ -328,7 +328,7 @@ export function paginaAdmin(r: ResumoAdmin, agora: number, downloads: number | n
   const pessoas = r.linhas.map((l) => linhaPessoa(l, agora)).join('');
   return pagina(`<header>
 <img src="icone.png" alt="">
-<h1>Admin ReadyTAF</h1>
+<h1>Admin QMO TAF</h1>
 <form method="post" action="admin/sair"><button type="submit">Sair</button></form>
 </header>
 <main>

@@ -186,7 +186,7 @@ const s = StyleSheet.create({
     borderColor: cores.borda,
     padding: 12,
   },
-  valor: { fontSize: 26, fontWeight: '700', color: cores.texto },
+  valor: { fontSize: 26, fontWeight: '900', color: cores.titulo },
   nomeNumero: { fontSize: 13, color: cores.textoSuave },
   extra: { fontSize: 11, color: cores.textoSuave, marginTop: 2 },
   barras: { flexDirection: 'row', height: 120, gap: 2, borderBottomWidth: 1, borderColor: cores.borda },
