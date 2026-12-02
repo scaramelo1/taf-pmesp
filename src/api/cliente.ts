@@ -1,4 +1,4 @@
-// Fala com o servidor do ReadyTAF. Sem React Native: os testes do servidor também usam este arquivo.
+// Fala com o servidor do QMO TAF (antigo ReadyTAF; o endereço da API continua o mesmo). Sem React Native: os testes do servidor também usam este arquivo.
 import type { CopiaDados } from '../dominio/sincronia.ts';
 
 export const URL_API = 'https://fsadesigners.com.br/readytaf-api';

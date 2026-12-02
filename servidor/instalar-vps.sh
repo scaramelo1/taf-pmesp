@@ -1,5 +1,5 @@
 #!/bin/bash
-# Publica o servidor do ReadyTAF em https://fsadesigners.com.br/readytaf-api/ (rodar como root).
+# Publica o servidor do QMO TAF em https://fsadesigners.com.br/readytaf-api/ (rodar como root).
 # Se algo falhar, restaura o Apache.
 set -euo pipefail
 
@@ -60,7 +60,7 @@ systemctl is-active readytaf
 curl -sf -m 5 http://127.0.0.1:3101/saude
 
 cat > /etc/cron.d/readytaf-backup <<'CRON'
-# Backup diário do banco do ReadyTAF, às 4h40
+# Backup diário do banco do QMO TAF, às 4h40
 40 4 * * * root cd /var/www/taf-pmesp && BANCO=/var/lib/private/readytaf/readytaf.db BACKUPS=/var/backups/readytaf /usr/bin/node --no-warnings servidor/backup.ts
 CRON
 

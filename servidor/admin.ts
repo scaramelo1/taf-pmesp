@@ -1,4 +1,4 @@
-// Página de admin do ReadyTAF: quantas pessoas se cadastraram e se estão lançando treinos.
+// Página de admin do QMO TAF: quantas pessoas se cadastraram e se estão lançando treinos.
 // Entra com a senha ADMIN_SENHA de /etc/readytaf.env; a sessão fica num cookie que só o servidor lê.
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 

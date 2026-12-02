@@ -1,5 +1,5 @@
 #!/bin/bash
-# Liga o painel do admin do ReadyTAF e reinicia o servidor com o código novo (rodar como root).
+# Liga o painel do admin do QMO TAF e reinicia o servidor com o código novo (rodar como root).
 # Uso: bash servidor/ligar-admin.sh [emails,separados,por,vírgula]
 # Site: https://fsadesigners.com.br/readytaf-api/admin   (senha ADMIN_SENHA)
 # App:  Perfil > Painel do admin, para as contas Google de ADMIN_EMAILS

@@ -1,4 +1,4 @@
-# ReadyTAF
+# QMO TAF (antigo ReadyTAF)
 
 App Android/iOS para registrar treinos do TAF da PMESP e acompanhar a evolução.
 

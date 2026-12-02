@@ -38,7 +38,7 @@ export interface Backup {
 }
 
 /**
- * Banco do servidor do ReadyTAF. O node:sqlite é síncrono, então cada pedido lê e grava
+ * Banco do servidor do QMO TAF. O node:sqlite é síncrono, então cada pedido lê e grava
  * sem que outro pedido entre no meio.
  */
 export class BancoSqlite {

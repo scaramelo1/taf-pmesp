@@ -1,7 +1,7 @@
 # Copiar para /etc/systemd/system/. O limite de memória protege os outros sistemas da VPS:
-# se passar dele, só o servidor do ReadyTAF reinicia.
+# se passar dele, só o servidor do QMO TAF reinicia.
 [Unit]
-Description=Servidor do ReadyTAF (login e backup)
+Description=Servidor do QMO TAF (login e backup)
 After=network.target
 
 [Service]

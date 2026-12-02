@@ -206,7 +206,7 @@ function CartaoQmo() {
       </Text>
       <Botao
         titulo="Treinar questões no QMO"
-        onPress={() => void Linking.openURL('https://qmo.com.br/soldado-2027.php?origem=readytaf')}
+        onPress={() => void Linking.openURL('https://qmo.com.br/soldado-2027.php?origem=app-taf')}
       />
     </Cartao>
   );

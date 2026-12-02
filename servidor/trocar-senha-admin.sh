@@ -1,5 +1,5 @@
 #!/bin/bash
-# Troca a senha da página de admin do ReadyTAF (rodar como root).
+# Troca a senha da página de admin do QMO TAF (rodar como root).
 # A senha é digitada sem aparecer na tela e fica só em /etc/readytaf.env.
 set -euo pipefail
 

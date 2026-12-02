@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/contador.php';
-// O botão aparece sozinho quando readytaf.apk é colocado nesta pasta.
-$apk = __DIR__ . '/readytaf.apk';
+// O botão aparece sozinho quando qmo-taf.apk é colocado nesta pasta.
+$apk = __DIR__ . '/qmo-taf.apk';
 $temApk = is_file($apk);
 $tamanho = $temApk ? number_format(filesize($apk) / 1048576, 0, ',', '.') . ' MB' : '';
 $data = $temApk ? date('d/m/Y', filemtime($apk)) : '';
@@ -89,7 +89,7 @@ $downloads = lerDownloads();
   <h2>Como instalar</h2>
   <ol>
     <li>Toque em <strong>Baixar para Android</strong> e aguarde o download terminar.</li>
-    <li>Abra o arquivo <strong>readytaf.apk</strong> nas notificações ou na pasta Downloads.</li>
+    <li>Abra o arquivo <strong>qmo-taf.apk</strong> nas notificações ou na pasta Downloads.</li>
     <li>Se o Android pedir, permita instalar apps desta fonte.</li>
     <li>Toque em <strong>Instalar</strong>, abra o app e entre com sua conta Google.</li>
   </ol>
@@ -103,7 +103,7 @@ $downloads = lerDownloads();
     <li>Backup na conta Google: trocou de celular, seus treinos voltam</li>
   </ul>
 
-  <a class="qmo" href="https://qmo.com.br/soldado-2027.php?origem=readytaf">
+  <a class="qmo" href="https://qmo.com.br/soldado-2027.php?origem=app-taf">
     <strong>E a prova escrita?</strong> Treine questões no QMO &rarr;
     <span>Questões das provas anteriores da VUNESP, simulado no formato do edital e redação corrigida.</span>
   </a>
@@ -116,7 +116,7 @@ $downloads = lerDownloads();
 
   <footer>
     App não oficial; não substitui a avaliação da Polícia Militar.<br>
-    <a href="/readytaf-api/privacidade">Política de Privacidade</a>
+    <a href="privacidade">Política de Privacidade</a> · <a href="https://qmo.com.br/">qmo.com.br</a>
   </footer>
 </main>
 <script>

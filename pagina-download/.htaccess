@@ -1,12 +1,15 @@
-# Página de download do ReadyTAF, fora das lojas.
+# Página de download do app QMO TAF (https://qmo.com.br/app-taf/), fora das lojas.
 AddType application/vnd.android.package-archive .apk
 <FilesMatch "\.apk$">
-    Header set Content-Disposition "attachment; filename=\"readytaf.apk\""
+    Header set Content-Disposition "attachment; filename=\"qmo-taf.apk\""
     # Sem cache, para quem baixar depois receber sempre a versão nova.
     Header set Cache-Control "no-cache"
 </FilesMatch>
 Header set X-Robots-Tag "noindex, nofollow"
 # O número sai na página; o arquivo em si e o contador.php não são acessados direto.
-<FilesMatch "^(downloads\.txt|contador\.php)$">
+<FilesMatch "^(downloads\.txt|versao\.txt|contador\.php)$">
     Require all denied
 </FilesMatch>
+# Privacidade e "apagar conta" vêm do servidor do app (Node, porta 3101), com o endereço do QMO.
+RewriteEngine On
+RewriteRule ^(privacidade|apagar-conta)$ http://127.0.0.1:3101/$1 [P,L]
