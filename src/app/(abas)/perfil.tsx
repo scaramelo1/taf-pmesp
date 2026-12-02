@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { Alert, Image, Linking, ScrollView, Text, View } from 'react-native';
 
+import { CartaoQmo as CartaoMarcaQmo, perfilDoQmo, resumoQmo, TextoEscuro } from '../../componentes/Qmo';
 import { LogoQ } from '../../componentes/Marca';
 import { Botao, Campo, Cartao, estilos, Rotulo, Segmentado, TextoSuave } from '../../componentes/ui';
 import { obterPerfil, salvarPerfil, type Modo } from '../../db/repositorio';
@@ -10,6 +11,7 @@ import { formatarData, hojeISO, lerData, mascararData } from '../../dominio/data
 import type { Cargo, Sexo } from '../../dominio/tipos';
 import { VERSAO_INSTALADA } from '../../hooks/useAvisoDeVersao';
 import { useConta, type EstadoBackup } from '../../hooks/useConta';
+import { useQmo } from '../../hooks/useQmo';
 import { cores } from '../../tema';
 
 /** Valida um campo de data opcional: vazio é aceito. */
@@ -26,6 +28,26 @@ export default function PerfilTela() {
   const [nascimento, setNascimento] = useState('');
   const [prova, setProva] = useState('');
   const [salvando, setSalvando] = useState(false);
+  const { qmo, recarregar: recarregarQmo } = useQmo();
+  const [puxando, setPuxando] = useState(false);
+
+  /** Preenche o formulário com o que está no QMO; a pessoa confere e salva. */
+  async function puxarDoQmo() {
+    setPuxando(true);
+    const dados = (await recarregarQmo(true)) ?? qmo;
+    setPuxando(false);
+    if (!dados?.vinculado) {
+      Alert.alert('QMO', 'Não foi possível falar com o site do QMO agora. Tente de novo daqui a pouco.');
+      return;
+    }
+    const p = perfilDoQmo(dados, null, nome);
+    setModo('candidato');
+    setSexo(p.sexo);
+    setCargo(p.cargo);
+    if (p.dataNascimento) setNascimento(formatarData(p.dataNascimento));
+    if (p.dataProva) setProva(formatarData(p.dataProva));
+    Alert.alert('Dados do QMO', 'Confira os campos e toque em Salvar perfil.');
+  }
 
   useEffect(() => {
     obterPerfil(db).then((p) => {
@@ -147,7 +169,17 @@ export default function PerfilTela() {
       <Botao titulo="Salvar perfil" onPress={salvar} desabilitado={salvando || !!erroNascimento || !!erroProva} />
 
       <CartaoConta />
-      {efetivo ? null : <CartaoQmo />}
+      {efetivo ? null : qmo ? (
+        <CartaoMarcaQmo titulo="Conta ligada ao QMO">
+          <TextoEscuro>{resumoQmo(qmo)}</TextoEscuro>
+          <TextoEscuro>
+            Seus treinos de candidato aparecem no site, em TAF com professor{qmo.taf_professor ? ', e o seu professor vê cada um' : ''}.
+          </TextoEscuro>
+          <Botao titulo={puxando ? 'Buscando...' : 'Puxar meus dados do QMO'} onPress={puxarDoQmo} desabilitado={puxando} />
+        </CartaoMarcaQmo>
+      ) : (
+        <CartaoQmo />
+      )}
       {VERSAO_INSTALADA ? <TextoSuave>{`QMO TAF versão ${VERSAO_INSTALADA}`}</TextoSuave> : null}
     </ScrollView>
   );
@@ -169,7 +201,8 @@ function CartaoQmo() {
       </View>
       <Text style={{ fontSize: 13, lineHeight: 19, color: '#CBD5E1' }}>
         O TAF vem depois da prova objetiva e da redação. No site do QMO você treina com as provas anteriores da
-        VUNESP, faz simulado no formato do edital e tem a redação corrigida.
+        VUNESP, faz simulado no formato do edital e tem a redação corrigida. Entre no QMO com este mesmo Google e
+        os dois ficam ligados: seus treinos aparecem no site.
       </Text>
       <Botao
         titulo="Treinar questões no QMO"

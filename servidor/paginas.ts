@@ -2,7 +2,7 @@
 // página inicial, política de privacidade e como apagar a conta.
 
 const CONTATO = 'fsadesignerbr@gmail.com';
-const ATUALIZADA_EM = '8 de novembro de 2026';
+const ATUALIZADA_EM = '2 de dezembro de 2026';
 
 function pagina(titulo: string, corpo: string) {
   return `<!doctype html>
@@ -74,8 +74,13 @@ e os treinos (data, resultados de cada teste e observações).</li>
 <p>Os cálculos (apto/inapto, pontos, gráficos) são feitos no próprio celular.</p>
 
 <h2>3. Compartilhamento</h2>
-<p>Não vendemos, não alugamos e não compartilhamos seus dados com ninguém. O app não tem anúncios.
+<p>Não vendemos, não alugamos e não compartilhamos seus dados com terceiros. O app não tem anúncios.
 Os dados só seriam informados a autoridades se uma lei ou ordem judicial obrigar.</p>
+<p><strong>Ligação com o QMO (qmo.com.br):</strong> o QMO é da mesma empresa. Se você também tem conta no QMO com o
+mesmo e-mail do Google (e-mail confirmado), as duas contas ficam ligadas: o app mostra o seu concurso, a data do TAF e o
+treino publicado pelo professor do QMO, e os seus treinos do modo Candidato (data, resultados, apto/inapto e observações)
+aparecem na sua área do QMO e para o professor que acompanha você no plano VIP + TAF. Treinos do modo Policial não vão
+para o QMO. Para desligar, use e-mails diferentes nas duas contas ou peça pelo e-mail abaixo.</p>
 
 <h2>4. Onde ficam e como protegemos</h2>
 <p>Os dados ficam no seu celular e em um servidor próprio da FSA Designer. A comunicação com o servidor é sempre criptografada (HTTPS).

@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 import { AppState, Platform } from 'react-native';
 
 import { ErroApi, aguardarLoginGoogle, criarCliente, urlDoLogin } from '../api/cliente';
-import type { Cliente, DadosConta, ResumoAdmin } from '../api/cliente';
+import type { Cliente, DadosConta, DadosQmo, ResumoAdmin } from '../api/cliente';
 import { sincronizar } from '../api/sincronizar';
 import {
   aplicarCopia,
@@ -84,6 +84,8 @@ interface ValorConta {
   apagarConta: () => Promise<void>;
   /** Números do app para o painel do admin. */
   lerResumoAdmin: () => Promise<ResumoAdmin>;
+  /** Dados do site do QMO (mesmo e-mail); null sem internet ou fora da conta. */
+  lerQmo: () => Promise<DadosQmo | null>;
 }
 
 const Contexto = createContext<ValorConta | null>(null);
@@ -298,6 +300,16 @@ export function ProvedorConta({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const lerQmo = useCallback(async () => {
+    const api = cliente.current;
+    if (!api) return null;
+    try {
+      return await api.qmo();
+    } catch {
+      return null;
+    }
+  }, []);
+
   const valor = useMemo<ValorConta>(
     () => ({
       carregando,
@@ -311,8 +323,9 @@ export function ProvedorConta({ children }: { children: ReactNode }) {
       sair,
       apagarConta,
       lerResumoAdmin,
+      lerQmo,
     }),
-    [carregando, nome, google, backup, versaoDados, entrarComGoogle, avisarMudanca, enviarBackup, sair, apagarConta, lerResumoAdmin],
+    [carregando, nome, google, backup, versaoDados, entrarComGoogle, avisarMudanca, enviarBackup, sair, apagarConta, lerResumoAdmin, lerQmo],
   );
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;

@@ -1,10 +1,11 @@
 import { Link, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Cartao, Selo, SeloPontos, estilos as ui, TextoSuave, Titulo } from '../../componentes/ui';
-import { listarTreinos, obterPerfil, type Perfil, type Treino } from '../../db/repositorio';
+import { CartaoQmo, CartaoTreinoProfessor, perfilDoQmo, resumoQmo, TextoEscuro } from '../../componentes/Qmo';
+import { Botao, Cartao, Selo, SeloPontos, estilos as ui, TextoSuave, Titulo } from '../../componentes/ui';
+import { listarTreinos, obterPerfil, salvarPerfil, type Perfil, type Treino } from '../../db/repositorio';
 import { avaliarTreino } from '../../dominio/avaliacao';
 import { diasEntre, formatarData, hojeISO, idadeEm } from '../../dominio/datas';
 import { descreverDiferenca, formatarValor } from '../../dominio/formato';
@@ -14,6 +15,7 @@ import { regrasCandidato } from '../../dominio/regras/candidato';
 import { PONTOS_MINIMOS_TOTAL, PONTOS_SUFICIENCIA, rotuloFaixa } from '../../dominio/regras/taf3';
 import type { Sexo } from '../../dominio/tipos';
 import { useConta } from '../../hooks/useConta';
+import { useQmo } from '../../hooks/useQmo';
 import { cores, espaco } from '../../tema';
 
 function UltimoCandidato({ treino }: { treino: Treino }) {
@@ -132,8 +134,25 @@ function TabelaEfetivo({ idade, sexo }: { idade: number; sexo: Sexo }) {
 
 export default function Inicio() {
   const db = useSQLiteContext();
-  const { versaoDados } = useConta();
+  const { versaoDados, avisarMudanca, nome, google } = useConta();
+  const { qmo } = useQmo();
   const [perfil, setPerfil] = useState<Perfil | null>(null);
+  const [usandoQmo, setUsandoQmo] = useState(false);
+
+  async function usarDadosDoQmo() {
+    if (!qmo) return;
+    setUsandoQmo(true);
+    try {
+      const novo = perfilDoQmo(qmo, perfil, google?.nomeCompleto || nome || '');
+      await salvarPerfil(db, novo);
+      avisarMudanca();
+      setPerfil(novo);
+    } catch (e) {
+      Alert.alert('Erro ao salvar', String(e));
+    } finally {
+      setUsandoQmo(false);
+    }
+  }
   const [ultimo, setUltimo] = useState<Treino | null>(null);
 
   useFocusEffect(
@@ -151,7 +170,18 @@ export default function Inicio() {
 
   return (
     <ScrollView style={ui.tela} contentContainerStyle={ui.conteudo}>
-      {!perfil && (
+      {!perfil && qmo && (
+        <CartaoQmo titulo={`Achamos você no QMO, ${qmo.nome ?? ''}`.trim()}>
+          <TextoEscuro>{resumoQmo(qmo)}</TextoEscuro>
+          <TextoEscuro>
+            Use os dados do site para montar seu perfil de candidato. Seus treinos vão aparecer no QMO para você
+            {qmo.taf_professor ? ' e para o seu professor' : ''}.
+          </TextoEscuro>
+          <Botao titulo={usandoQmo ? 'Salvando...' : 'Usar meus dados do QMO'} onPress={usarDadosDoQmo} desabilitado={usandoQmo} />
+        </CartaoQmo>
+      )}
+
+      {!perfil && !qmo && (
         <Cartao style={{ borderColor: '#FDE68A', backgroundColor: '#FEFCE8' }}>
           <Titulo>Configure seu perfil</Titulo>
           <TextoSuave>
@@ -174,6 +204,10 @@ export default function Inicio() {
           </Text>
         </Cartao>
       )}
+
+      {!efetivo && qmo?.treino_professor ? (
+        <CartaoTreinoProfessor treino={qmo.treino_professor} link={qmo.link_taf} />
+      ) : null}
 
       {ultimo && (
         <Cartao>

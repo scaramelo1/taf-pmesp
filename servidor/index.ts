@@ -28,6 +28,9 @@ const api = criarApi(banco, {
     },
     link: process.env.LINK_DOWNLOAD ?? 'https://fsadesigners.com.br/readytaf/',
   },
+  qmo: process.env.QMO_URL && process.env.QMO_SEGREDO
+    ? { url: process.env.QMO_URL, segredo: process.env.QMO_SEGREDO }
+    : undefined,
   admin: {
     senha: process.env.ADMIN_SENHA || undefined,
     emails: (process.env.ADMIN_EMAILS ?? '').split(','),

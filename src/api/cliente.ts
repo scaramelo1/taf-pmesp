@@ -81,6 +81,32 @@ export interface ResumoAdmin {
   linhas: LinhaAdmin[];
 }
 
+/** O que o site do QMO sabe da mesma pessoa (mesmo e-mail do Google). */
+export interface DadosQmo {
+  vinculado: boolean;
+  nome?: string;
+  /** "Soldado PM", "Aluno-Oficial PM" ou "CFS". */
+  objetivo?: string | null;
+  cargo?: 'soldado' | 'oficial' | null;
+  sexo?: 'M' | 'F' | null;
+  nascimento?: string | null;
+  /** Data do TAF: a da ficha do professor ou o início do período oficial (Mural do QMO). */
+  data_taf?: string | null;
+  data_taf_fonte?: 'ficha' | 'mural' | null;
+  vip?: boolean;
+  taf_professor?: boolean;
+  treino_professor?: {
+    titulo: string;
+    avaliacao: string;
+    semanas: number;
+    reavaliar_em: string | null;
+    publicado_em: string;
+    professor: string | null;
+    sessoes: { dia: string; titulo: string; descricao: string }[];
+  } | null;
+  link_taf?: string;
+}
+
 export interface Backup {
   versao: number;
   dados: CopiaDados | null;
@@ -111,6 +137,7 @@ export function criarCliente(token: string, base = URL_API) {
     sair: () => pedir<{ ok: boolean }>(base, '/sair', token, 'POST'),
     apagarConta: () => pedir<{ ok: boolean }>(base, '/conta', token, 'DELETE'),
     lerBackup: () => pedir<Backup>(base, '/dados', token),
+    qmo: () => pedir<DadosQmo>(base, '/qmo', token),
     gravarBackup: (versaoBase: number, dados: CopiaDados) =>
       pedir<{ versao: number }>(base, '/dados', token, 'PUT', { versaoBase, dados }),
   };

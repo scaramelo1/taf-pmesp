@@ -12,6 +12,8 @@ import type { ConfigAdmin } from './admin.ts';
 import { paginaApagarConta, paginaAtualizar, paginaInicial, paginaPrivacidade } from './paginas.ts';
 import { precisaAtualizar, versaoValida } from '../src/dominio/versao.ts';
 import type { ConfigGoogle, UsuarioGoogle } from './google.ts';
+import { LigacaoQmo } from './qmo.ts';
+import type { ConfigQmo } from './qmo.ts';
 
 /** Uns 10 mil treinos cabem com folga. */
 const TAMANHO_MAXIMO_CORPO = 5_000_000;
@@ -73,12 +75,15 @@ export interface OpcoesApi {
   versao?: { lerAtual: () => string | null; link: string };
   /** Só nos testes: entra sem passar pelo Google. */
   loginDeTeste?: boolean;
+  /** Site do QMO: mesma pessoa pelo e-mail do Google. */
+  qmo?: ConfigQmo;
 }
 
 export function criarApi(banco: BancoSqlite, opcoes: OpcoesApi = {}): Server {
   const { relogio = Date.now, google, loginDeTeste = false } = opcoes;
   const login = google ? new LoginGoogle(google, relogio) : null;
   const { admin } = opcoes;
+  const qmo = opcoes.qmo ? new LigacaoQmo(opcoes.qmo) : null;
   const acessoAdmin = admin?.senha ? new AcessoAdmin(admin.senha, relogio) : null;
   const emailsAdmin = new Set((admin?.emails ?? []).map((e) => e.trim().toLowerCase()).filter(Boolean));
   const ehAdmin = (conta: Conta) => !!conta.email && emailsAdmin.has(conta.email.toLowerCase());
@@ -297,7 +302,21 @@ export function criarApi(banco: BancoSqlite, opcoes: OpcoesApi = {}): Server {
       if (!copia) throw new ErroHttp(400, 'Dados fora do formato');
       const versao = banco.gravarBackup(conta.id, versaoBase as number, JSON.stringify(copia));
       if (versao === null) throw new ErroHttp(409, 'O backup mudou em outro aparelho');
+      // Treino novo já aparece no QMO; se o site falhar, o próximo backup manda de novo.
+      if (qmo && conta.email) {
+        qmo.enviarTreinos(conta.email, copia).catch((e: Error) => console.warn('QMO: treinos não enviados:', e.message));
+      }
       return ok({ versao });
+    }
+
+    if (rota === 'GET /qmo') {
+      if (!qmo || !conta.email) return ok({ vinculado: false });
+      try {
+        return ok(await qmo.perfil(conta.email));
+      } catch (e) {
+        console.warn('QMO: perfil não lido:', (e as Error).message);
+        throw new ErroHttp(502, 'O site do QMO não respondeu. Tente de novo daqui a pouco.');
+      }
     }
 
     throw new ErroHttp(404, 'Rota não encontrada');
