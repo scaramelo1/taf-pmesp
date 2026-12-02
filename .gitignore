@@ -42,3 +42,8 @@ yarn-error.*
 
 # Banco do servidor (dados das contas)
 servidor/dados/
+
+# Build no PC (scripts/gerar-apk.ps1): chave do EAS e APKs gerados
+credentials.json
+credentials/
+saida/
