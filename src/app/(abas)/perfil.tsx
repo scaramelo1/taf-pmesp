@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { Alert, Image, ScrollView, Text, View } from 'react-native';
+import { Alert, Image, Linking, ScrollView, Text, View } from 'react-native';
 
 import { Botao, Campo, Cartao, estilos, Rotulo, Segmentado, TextoSuave } from '../../componentes/ui';
 import { obterPerfil, salvarPerfil, type Modo } from '../../db/repositorio';
@@ -146,6 +146,7 @@ export default function PerfilTela() {
       <Botao titulo="Salvar perfil" onPress={salvar} desabilitado={salvando || !!erroNascimento || !!erroProva} />
 
       <CartaoConta />
+      {efetivo ? null : <CartaoQmo />}
       {VERSAO_INSTALADA ? <TextoSuave>{`ReadyTAF versão ${VERSAO_INSTALADA}`}</TextoSuave> : null}
     </ScrollView>
   );
@@ -156,6 +157,24 @@ const TEXTO_BACKUP: Record<EstadoBackup, string> = {
   enviando: 'Enviando backup…',
   pendente: 'Backup pendente: será enviado quando houver internet.',
 };
+
+/** Prova escrita do mesmo concurso: link para o QMO (questões da VUNESP), só no modo Candidato. */
+function CartaoQmo() {
+  return (
+    <Cartao>
+      <Text style={{ fontSize: 16, fontWeight: '700', color: cores.texto }}>E a prova escrita?</Text>
+      <TextoSuave>
+        O TAF vem depois da prova objetiva e da redação. No QMO você treina com as provas anteriores da VUNESP, faz
+        simulado no formato do edital e tem a redação corrigida.
+      </TextoSuave>
+      <Botao
+        titulo="Treinar no QMO"
+        variante="secundario"
+        onPress={() => void Linking.openURL('https://qmo.com.br/soldado-2027.php?origem=readytaf')}
+      />
+    </Cartao>
+  );
+}
 
 /** Conta Google, estado do backup, sair e apagar a conta. */
 function CartaoConta() {

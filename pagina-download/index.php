@@ -54,6 +54,9 @@ $downloads = lerDownloads();
   }
   ul { margin: 0; padding-left: 20px; }
   ul li { margin-bottom: 8px; }
+  .qmo { display: block; background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px 16px; margin-top: 28px; color: var(--texto); text-decoration: none; }
+  .qmo strong { color: var(--destaque); }
+  .qmo span { display: block; color: var(--suave); font-size: 14px; margin-top: 4px; }
   .nota { background: var(--cartao); border-radius: 12px; padding: 14px 16px; margin-top: 36px; font-size: 15px; color: var(--suave); }
   .nota strong { color: var(--texto); }
   footer { text-align: center; color: var(--suave); font-size: 13px; margin-top: 28px; }
@@ -92,6 +95,11 @@ $downloads = lerDownloads();
     <li>Contagem regressiva para a prova</li>
     <li>Backup na conta Google: trocou de celular, seus treinos voltam</li>
   </ul>
+
+  <a class="qmo" href="https://qmo.com.br/soldado-2027.php?origem=readytaf">
+    <strong>E a prova escrita?</strong> Treine no QMO &rarr;
+    <span>Questões das provas anteriores da VUNESP, simulado no formato do edital e redação corrigida.</span>
+  </a>
 
   <div class="nota">
     <strong>Versão de testes, fora das lojas.</strong> O Android pode mostrar um aviso de app desconhecido,
